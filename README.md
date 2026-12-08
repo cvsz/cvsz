@@ -93,6 +93,8 @@ The ZEAZDEV GitHub portfolio contains **191 repositories** in the 2026-12-09 inv
 
 The catalog is the navigation index and defines the repository operating standards. Classification does not imply that a project is maintained, secure, complete, or production-ready.
 
+Validate catalog integrity locally with `python3 scripts/validate_portfolio_catalog.py`; the same check runs in GitHub Actions when portfolio files change.
+
 [**Open the full portfolio catalog**](docs/PORTFOLIO-CATALOG.md)
 
 ## Engineering Principles
