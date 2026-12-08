@@ -80,6 +80,21 @@ These are areas of ongoing work. Check each repository for its current implement
 
 [**Browse all repositories →**](https://github.com/cvsz?tab=repositories) · [**Portfolio Catalog & Operating Standards**](docs/PORTFOLIO-CATALOG.md)
 
+## GitHub Portfolio
+
+The ZEAZDEV GitHub portfolio contains **191 repositories** in the 2026-12-09 inventory snapshot.
+
+| Portfolio state | Repositories |
+|---|---:|
+| Active (not archived) | 176 |
+| Archived / legacy | 15 |
+| Provisionally categorized active repositories | 173 |
+| Awaiting manual classification | 3 |
+
+The catalog is the navigation index and defines the repository operating standards. Classification does not imply that a project is maintained, secure, complete, or production-ready.
+
+[**Open the full portfolio catalog**](docs/PORTFOLIO-CATALOG.md)
+
 ## Engineering Principles
 
 - **Working software over unsupported claims.** Verify behavior before declaring a feature complete.
