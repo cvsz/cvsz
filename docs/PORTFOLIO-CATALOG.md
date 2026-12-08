@@ -23,15 +23,14 @@
 5. **Apps, Media, Gaming & Collaboration** — end-user applications, content, streaming, games and collaboration.
 6. **Education, Samples & Documentation** — courses, examples, learning material and upstream documentation.
 7. **Infrastructure, Devices & Systems** — hosting, networking, device integration, CCTV and streaming infrastructure.
-8. **Needs Classification** — repositories whose actual purpose needs README/source verification.
-9. **Archived / Legacy** — archived repositories, kept separate from active product portfolio.
+8. **Portfolio, Governance & Templates** — account portfolio, reusable templates and repository governance.
+9. **Needs Classification** — repositories whose actual purpose needs README/source verification.
+10. **Archived / Legacy** — archived repositories, kept separate from active product portfolio.
 
 ## ZEAZDEV Core & Platform (24)
 
-- [`.github-private`](https://github.com/cvsz/.github-private) — `main`
 - [`z-platform`](https://github.com/cvsz/z-platform) — `main`
 - [`z-prov`](https://github.com/cvsz/z-prov) — `main`
-- [`zacp`](https://github.com/cvsz/zacp) — `main`
 - [`zbase`](https://github.com/cvsz/zbase) — `main`
 - [`zcloud`](https://github.com/cvsz/zcloud) — `main`
 - [`zdev`](https://github.com/cvsz/zdev) — `main`
@@ -53,7 +52,6 @@
 - [`ztemplate`](https://github.com/cvsz/ztemplate) — `main`
 - [`zwf`](https://github.com/cvsz/zwf) — `main`
 - [`zworkforce`](https://github.com/cvsz/zworkforce) — `main`
-- [`zworkshop`](https://github.com/cvsz/zworkshop) — `main`
 - [`zwslcore`](https://github.com/cvsz/zwslcore) — `main`
 
 ## AI, Agents & Knowledge (31)
@@ -163,7 +161,7 @@
 - [`zrepro`](https://github.com/cvsz/zrepro) — `main`
 - [`zsp-aitool`](https://github.com/cvsz/zsp-aitool) — `main`
 
-## Apps, Media, Gaming & Collaboration (24)
+## Apps, Media, Gaming & Collaboration (30)
 
 - [`amuse`](https://github.com/cvsz/amuse) — `main`
 - [`autodj`](https://github.com/cvsz/autodj) — `main`
@@ -187,6 +185,7 @@
 - [`zGaming`](https://github.com/cvsz/zGaming) — `main`
 - [`zjavis`](https://github.com/cvsz/zjavis) — `main`
 - [`zkids`](https://github.com/cvsz/zkids) — `main`
+- [`zluna`](https://github.com/cvsz/zluna) — `main`
 - [`zmovie`](https://github.com/cvsz/zmovie) — `main`
 - [`zmusic`](https://github.com/cvsz/zmusic) — `feat/enterprise-implementation`
 - [`zneondrive`](https://github.com/cvsz/zneondrive) — `main`
@@ -218,12 +217,18 @@
 - [`zos`](https://github.com/cvsz/zos) — `main`
 - [`zeye`](https://github.com/cvsz/zeye) — `main`
 
-## Needs Classification (5)
+## Portfolio, Governance & Templates (5)
+
+- [`.github-private`](https://github.com/cvsz/.github-private) — `main`
+- [`cvsz`](https://github.com/cvsz/cvsz) — `main`
+- [`ztemplate`](https://github.com/cvsz/ztemplate) — `main`
+- [`zacp`](https://github.com/cvsz/zacp) — `main`
+- [`zworkshop`](https://github.com/cvsz/zworkshop) — `main`
+
+## Needs Classification (3)
 
 - [`adminer`](https://github.com/cvsz/adminer) — `master`
-- [`cvsz`](https://github.com/cvsz/cvsz) — `main`
 - [`sto`](https://github.com/cvsz/sto) — `main`
-- [`zluna`](https://github.com/cvsz/zluna) — `main`
 - [`ztsaff`](https://github.com/cvsz/ztsaff) — `main`
 
 ## Archived / Legacy (15)
