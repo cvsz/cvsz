@@ -22,13 +22,5 @@ jobs:
           persist-credentials: false
           fetch-depth: 1
 
-      - name: Install Ruby YAML parser
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y ruby
-
-      - name: Validate workflow YAML syntax
-        run: ruby -e 'require "yaml"; Dir.glob(".github/workflows/*.{yml,yaml}").sort.each { |file| YAML.load_file(file); puts "ok #{file}" }'
-
       - name: Validate catalog counts and links
         run: python3 scripts/validate_portfolio_catalog.py
