@@ -6,7 +6,7 @@ on:
       - "README.md"
       - "docs/PORTFOLIO-CATALOG.md"
       - "scripts/validate_portfolio_catalog.py"
-      - ".github/workflows/portfolio-catalog.yml"
+      - ".github/workflows/**"
 
 permissions:
   contents: read
