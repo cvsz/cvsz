@@ -248,6 +248,16 @@
 - [`traccar-web-1`](https://github.com/cvsz/traccar-web-1) — `dev`
 - [`TraccarInstaller`](https://github.com/cvsz/TraccarInstaller) — `master`
 
+## Catalog validation
+
+Run the integrity validator from the repository root:
+
+```bash
+python3 scripts/validate_portfolio_catalog.py
+```
+
+The validator checks the snapshot totals, all ten section counts, duplicate repository names, the 191-entry inventory total, the active/archived reconciliation, and the Profile README catalog link. The matching GitHub Actions workflow runs on pull requests that change the catalog, README, validator, or workflow itself.
+
 ## Repository operating standards
 
 Apply these standards before promoting any repository to a supported ZEAZDEV product:
