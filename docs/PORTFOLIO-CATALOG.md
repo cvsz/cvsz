@@ -27,7 +27,7 @@
 9. **Needs Classification** — repositories whose actual purpose needs README/source verification.
 10. **Archived / Legacy** — archived repositories, kept separate from active product portfolio.
 
-## ZEAZDEV Core & Platform (24)
+## ZEAZDEV Core & Platform (23)
 
 - [`z-platform`](https://github.com/cvsz/z-platform) — `main`
 - [`z-prov`](https://github.com/cvsz/z-prov) — `main`
@@ -49,7 +49,6 @@
 - [`zrouter`](https://github.com/cvsz/zrouter) — `feature/complete-router-v1.0.0`
 - [`zSafeGuard`](https://github.com/cvsz/zSafeGuard) — `main`
 - [`zsecure`](https://github.com/cvsz/zsecure) — `main`
-- [`ztemplate`](https://github.com/cvsz/ztemplate) — `main`
 - [`zwf`](https://github.com/cvsz/zwf) — `main`
 - [`zworkforce`](https://github.com/cvsz/zworkforce) — `main`
 - [`zwslcore`](https://github.com/cvsz/zwslcore) — `main`
