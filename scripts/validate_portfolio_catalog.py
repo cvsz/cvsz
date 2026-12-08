@@ -108,7 +108,7 @@ def main() -> None:
 
     workflow_dir = ROOT / ".github" / "workflows"
     forbidden_secret_names = ("POLIEDBC_PAT", "GPG_PASSPHRASE", "GPG_SIGNING_KEY")
-    for workflow_path in sorted(workflow_dir.glob("*.yml")) + sorted(workflow_dir.glob("*.yaml")):
+    for workflow_path in sorted(workflow_dir.rglob("*.yml")) + sorted(workflow_dir.rglob("*.yaml")):
         workflow_text = workflow_path.read_text(encoding="utf-8")
         for secret_name in forbidden_secret_names:
             if secret_name in workflow_text:
