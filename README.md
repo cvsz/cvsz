@@ -78,7 +78,24 @@ These are areas of ongoing work. Check each repository for its current implement
 | [cme](https://github.com/cvsz/cme) | API and backend platform engineering |
 | [zttato-platform](https://github.com/cvsz/zttato-platform) | TikTok platform integration and developer workflows |
 
-[**Browse all repositories →**](https://github.com/cvsz?tab=repositories)
+[**Browse all repositories →**](https://github.com/cvsz?tab=repositories) · [**Portfolio Catalog & Operating Standards**](docs/PORTFOLIO-CATALOG.md)
+
+## GitHub Portfolio
+
+The ZEAZDEV GitHub portfolio contains **191 repositories** in the 2026-12-09 inventory snapshot.
+
+| Portfolio state | Repositories |
+|---|---:|
+| Active (not archived) | 176 |
+| Archived / legacy | 15 |
+| Provisionally categorized active repositories | 173 |
+| Awaiting manual classification | 3 |
+
+The catalog is the navigation index and defines the repository operating standards. Classification does not imply that a project is maintained, secure, complete, or production-ready.
+
+Validate catalog integrity locally with `python3 scripts/validate_portfolio_catalog.py`; the same check runs in GitHub Actions when portfolio files change.
+
+[**Open the full portfolio catalog**](docs/PORTFOLIO-CATALOG.md)
 
 ## Engineering Principles
 

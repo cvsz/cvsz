@@ -1,0 +1,26 @@
+name: Portfolio Catalog Validation
+
+on:
+  pull_request:
+    paths:
+      - "README.md"
+      - "docs/PORTFOLIO-CATALOG.md"
+      - "scripts/validate_portfolio_catalog.py"
+      - ".github/workflows/**"
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Validate portfolio inventory
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout source without persisted credentials
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+
+      - name: Validate catalog counts and links
+        run: python3 scripts/validate_portfolio_catalog.py
