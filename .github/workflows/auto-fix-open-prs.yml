@@ -29,12 +29,14 @@ jobs:
         run: |
           set -euo pipefail
           issue_count=0
+          secret_count=0
           secret_files="$(git ls-files | grep -E '(^|/)(\.env$|id_rsa|id_ed25519|.*\.pem|.*\.key)$' | grep -vE '(^|/)\.env\.example$' || true)"
 
           if [ -n "$secret_files" ]; then
             echo "::error::Potential secret-bearing files are tracked:"
             printf '%s\n' "$secret_files"
-            issue_count=$((issue_count + $(printf '%s\n' "$secret_files" | wc -l)))
+            secret_count=$(printf '%s\n' "$secret_files" | wc -l)
+            issue_count=$((issue_count + secret_count))
           fi
 
           if [ ! -f .gitignore ]; then
@@ -43,6 +45,13 @@ jobs:
           fi
 
           echo "issue-count=$issue_count" >> "$GITHUB_OUTPUT"
+          echo "secret-count=$secret_count" >> "$GITHUB_OUTPUT"
+
+      - name: Fail on tracked secret-bearing files
+        if: steps.audit.outputs.secret-count != '0'
+        run: |
+          echo "::error::Tracked secret-bearing files were detected; remove them and rotate any exposed credentials."
+          exit 1
 
       - name: Publish audit summary
         env:
