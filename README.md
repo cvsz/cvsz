@@ -78,7 +78,7 @@ These are areas of ongoing work. Check each repository for its current implement
 | [cme](https://github.com/cvsz/cme) | API and backend platform engineering |
 | [zttato-platform](https://github.com/cvsz/zttato-platform) | TikTok platform integration and developer workflows |
 
-[**Browse all repositories →**](https://github.com/cvsz?tab=repositories)
+[**Browse all repositories →**](https://github.com/cvsz?tab=repositories) · [**Portfolio Catalog & Operating Standards**](docs/PORTFOLIO-CATALOG.md)
 
 ## Engineering Principles
 
