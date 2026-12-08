@@ -53,7 +53,7 @@
 - [`zworkforce`](https://github.com/cvsz/zworkforce) — `main`
 - [`zwslcore`](https://github.com/cvsz/zwslcore) — `main`
 
-## AI, Agents & Knowledge (31)
+## AI, Agents & Knowledge (41)
 
 - [`adk-python`](https://github.com/cvsz/adk-python) — `main`
 - [`agent-harness-generator`](https://github.com/cvsz/agent-harness-generator) — `main`
@@ -97,7 +97,7 @@
 - [`zTransgentic`](https://github.com/cvsz/zTransgentic) — `main`
 - [`zusagi-s26ultra`](https://github.com/cvsz/zusagi-s26ultra) — `main`
 
-## Commerce, Finance & Business (29)
+## Commerce, Finance & Business (36)
 
 - [`ABTPi18n`](https://github.com/cvsz/ABTPi18n) — `main`
 - [`binance-bot`](https://github.com/cvsz/binance-bot) — `main`
@@ -136,7 +136,7 @@
 - [`zypto`](https://github.com/cvsz/zypto) — `main`
 - [`zytgen`](https://github.com/cvsz/zytgen) — `main`
 
-## Developer Tools, APIs & Security (19)
+## Developer Tools, APIs & Security (21)
 
 - [`autoc`](https://github.com/cvsz/autoc) — `main`
 - [`build-hours`](https://github.com/cvsz/build-hours) — `main`
@@ -193,7 +193,7 @@
 - [`zsticker`](https://github.com/cvsz/zsticker) — `main`
 - [`zveo`](https://github.com/cvsz/zveo) — `main`
 
-## Education, Samples & Documentation (11)
+## Education, Samples & Documentation (13)
 
 - [`aioci-content-summary`](https://github.com/cvsz/aioci-content-summary) — `main`
 - [`cloud-code-custom-samples-example`](https://github.com/cvsz/cloud-code-custom-samples-example) — `main`
