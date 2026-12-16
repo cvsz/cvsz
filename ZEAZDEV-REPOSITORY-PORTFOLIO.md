@@ -16,11 +16,11 @@
 | Private | 46 |
 | Archived | 15 |
 | Non-archived | 177 |
-| README documents inspected in this pass | 35+ (selected high-overlap and representative repositories) |
-| Repositories with confirmed source-level duplicate verdict | 0 |
-| Source-code / AST / full dependency graph comparison | Not performed by GitHub metadata/README access |
+| README documents inspected in this pass | 40+ (selected high-overlap and representative repositories) |
+| Confirmed function-level duplicate pairs | 1 |
+| Full-repository hash/AST/dependency graph comparison | Not performed; targeted source-file inspection found one duplicated function-level implementation |
 
-**Important scope distinction:** all 192 repositories were inventoried. This is not yet a full source-code clone/hash/AST audit of every repository. The available GitHub read interface supports metadata and file reads, but does not provide a bulk checkout/runtime in this session. Therefore the matrix labels likely overlap separately from confirmed code duplication. No repository is recommended for deletion based on this pass alone.
+**Important scope distinction:** all 192 repositories were inventoried. This is not yet a full source-code clone/hash/AST audit of every repository. A targeted file-level comparison did identify one near-identical MCP connector implementation duplicated between `zcoder` and the embedded `zaicoder` app in `zworkforce`. The available GitHub read interface supports metadata and file reads, but does not provide a bulk checkout/runtime in this session. Therefore the matrix labels likely overlap separately from confirmed code duplication. No repository is recommended for deletion based on this pass alone.
 
 ## Portfolio operating model
 
@@ -348,3 +348,47 @@ The following is the complete result set returned by the two GitHub search pages
 - **Partial:** semantic duplication triage across the highest-risk product clusters.
 - **Blocked:** full source-code similarity and dependency/API/database comparisons for all 192 repositories without bulk read-only Git checkout or equivalent source-index access.
 - **No destructive action:** no source repository was edited, renamed, archived or deleted.
+
+
+## Targeted source-level evidence (2026-12-16)
+
+### Confirmed function-level duplicate: remote MCP connector
+
+| Repository | File | Blob SHA |
+|---|---|---|
+| [`cvsz/zcoder`](https://github.com/cvsz/zcoder) | `src/zcoder/agent/tools/mcp.py` | `a7805bc05afbc277383a04f1b0fae0f8170d15ce` |
+| [`cvsz/zworkforce`](https://github.com/cvsz/zworkforce) | `apps/zaicoder/backend/src/zaicoder/mcp_connector.py` | `647dea03ce9fb08bb664052c19c15a7d48397f8f` |
+
+Both implement `MCP_CONNECTOR_BETA = "mcp-client-2025-11-20"`, `MCPConfigurationError`, and `build_remote_mcp()`. Both validate HTTPS/non-loopback URLs, validate the server name, require an explicit non-empty tool allowlist, resolve optional authorization tokens from an environment variable, disable unlisted tools by default, defer tool loading, and return the same MCP payload structure. The implementation is near-identical but not byte-identical (formatting/docstrings/type annotations differ).
+
+**Verdict:** `CONFIRMED_DUPLICATE` at function/implementation level. This does not prove repository fork ancestry or justify removing either file. Proposed next action: designate one canonical MCP connector package or maintain a single tested contract with a versioned shared library; preserve each app's public import surface through a compatibility adapter.
+
+### Similar names, distinct policy contracts
+
+- `zworkforce/zworkforce/policy.py`: policy documents with action glob matching, tenant context, deny precedence and grant-aware workspace/process tools.
+- `zjavis/src/jarvis/core/policy.py`: capability-permission evaluator returning structured decisions including approval and reauthentication requirements.
+- `zcoder/src/zcoder/enterprise/policy.py`: in-memory enterprise rules scoped by global/organization/workspace/user, with separate action/result types.
+
+**Verdict:** `LIKELY_OVERLAP` at product capability level; **not a confirmed code duplicate**. Do not consolidate these engines until their policy semantics, enforcement call sites, tenant model, audit contract and approval lifecycle are compared.
+
+### Product boundary corrections
+
+- `zpay` README identifies an Android Studio / Gemini API app. It is not established as a payment backend and must be removed from payment-platform overlap counts until its actual code boundary is inspected.
+- `zeapay` README describes digital-asset infrastructure including ledger/token/compliance/treasury claims.
+- `zwallet` README describes a multi-chain wallet/swap/payment application.
+- `cme` and `cmeerp` both claim ERP/commerce capabilities but have different described stacks and product compositions; this is domain overlap, not proof of duplicated implementation.
+- `zsme` is a separate Thai SME accounting product with double-entry and tax workflows; compare ledger/accounting contracts before sharing or migrating code.
+
+### Targeted source files inspected
+
+- `zcoder/pyproject.toml` (blob `f00e8e54e3f5b16a48e7d42f79612876f570fbdb`): Python package `zcoder`, Python >=3.12, dependencies include httpx/Textual and optional FastAPI/Anthropic/PostgreSQL extras.
+- `zai-coder/pyproject.toml` (blob `f6bc3177fb2f7ad953ef8bb9de88acd04509d4b3`): standalone package `zai-coder-standalone`, Python >=3.10, no mandatory dependencies; distinct package layout/declared dependency model.
+- `zworkforce/ARCHITECTURE.md` (blob `431c25523b6beb909b0447c8b3da839d85176656`): durable multi-tenant task control plane with PostgreSQL/SQLite worker leasing, scheduler, policy engine and provider routing.
+- `zjavis/src/jarvis/core/policy.py` (blob `f0a7ae514c12ba57e46cb8bde239d988123e58a3`): distinct permission-based decision model.
+- `zcoder/src/zcoder/enterprise/policy.py` (blob `1805e8ca6c317e3210c49d83ab27c02a0c78e154`): distinct enterprise rule/result model.
+- `z-platform/README.md` (blob `9c33c147229df1b7c1fa2cc1fa82d6fdd9f29fdd`) explicitly identifies itself as an incremental extraction from `zeaz-platform` and says legacy remains migration source of record.
+- `cme/README.md` (blob `afa142222c77a542082e436198f23bb8d924539f`), `cmeerp/README.md` (blob `77d7e625c2f2524232fc575552d5b3d717ce3ee6`), `zsme/README.md` (blob `986acc9e461f575273445199053f1aee154b9d29`) establish overlapping accounting/ERP product scope with distinct declared architectures.
+- `zLinebot/README.md` (blob `9d0236b251028d281498c537d2d3493ac2ad6aff`) and `zLinebot-automos/README.md` (blob `cafcb0032d3faa309d11f14d33c7054c136a3105`) establish different scope breadth and deployment composition; source-level duplication remains unproven.
+- `zpay/README.md` (blob `a3cce50c20ad97d9fc7715a2d6c0969d86febd99`), `zeapay/README.md` (blob `00a065a9aab250c2d586c1da51e3a6e71e9f4646`) and `zwallet/README.md` (blob `386414e22c909eab0082cf4865104fe0e2c2417a`) clarify that these are not interchangeable repository roles.
+
+**Limitations:** file-level evidence was obtained from GitHub default-branch content/search. No complete Git clone, normalized file hash inventory, AST corpus, lockfile comparison, API schema diff or database migration diff has been run across the full 192-repository set.
