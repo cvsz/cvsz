@@ -67,7 +67,7 @@ Observed README evidence:
 - `zcloud` describes an offline CloudPanel operations cockpit, not an infrastructure executor.
 - `zeaz` README currently describes the MooPiew restaurant commerce application and zERP ingress; repository name alone is misleading.
 
-**Assessment:** the clearest documented migration overlap is `zeaz-platform` ↔ `z-platform`. Treat the former as legacy/source of record until its migration manifest proves each component moved and parity/rollback gates pass. Keep `zeaz-web` separate if it owns only corporate website/API. Do not infer that `zcloud` duplicates `zcloud` infrastructure operations; its README explicitly says it does not execute remote operations.
+**Assessment:** the clearest documented migration overlap is `zeaz-platform` ↔ `z-platform`. Treat the former as legacy/source of record until its migration manifest proves each component moved and parity/rollback gates pass. Keep `zeaz-web` separate if it owns only corporate website/API. Do not treat `zcloud` as an infrastructure executor; its README explicitly says it does not install CloudPanel, apply infrastructure or execute remote commands.
 
 ### C. ERP / commerce / accounting — P0
 
@@ -243,7 +243,7 @@ The following is the complete result set returned by the two GitHub search pages
 | [`zbugs`](https://github.com/cvsz/zbugs) | ERP / Commerce / Business | public | ACTIVE (GitHub metadata) | `main` | 362 |
 | [`zc`](https://github.com/cvsz/zc) | Platform / Cloud / Infrastructure | public | ACTIVE (GitHub metadata) | `main` | 60281 |
 | [`zcamfrog`](https://github.com/cvsz/zcamfrog) | Messaging / Social / Automation | public | ACTIVE (GitHub metadata) | `main` | 490 |
-| [`zchat`](https://github.com/cvsz/zchat) | AI / Agent / Developer tooling | public | ACTIVE (GitHub metadata) | `main` | 33565 |
+| [`zchat`](https://github.com/cvsz/zchat) | Messaging / Social / Automation | public | ACTIVE (GitHub metadata) | `main` | 33565 |
 | [`zcino`](https://github.com/cvsz/zcino) | Other / unclassified | private | ACTIVE (GitHub metadata) | `main` | 484 |
 | [`zcloud`](https://github.com/cvsz/zcloud) | Platform / Cloud / Infrastructure | private | ACTIVE (GitHub metadata) | `main` | 581 |
 | [`zcoder`](https://github.com/cvsz/zcoder) | AI / Agent / Developer tooling | public | ACTIVE (GitHub metadata) | `main` | 7379 |
@@ -253,9 +253,9 @@ The following is the complete result set returned by the two GitHub search pages
 | [`zcsc`](https://github.com/cvsz/zcsc) | Other / unclassified | public | ACTIVE (GitHub metadata) | `main` | 22116 |
 | [`zdash`](https://github.com/cvsz/zdash) | Identity / Security / Operations | public | ACTIVE (GitHub metadata) | `main` | 24683 |
 | [`zdev`](https://github.com/cvsz/zdev) | Platform / Cloud / Infrastructure | private | ACTIVE (GitHub metadata) | `main` | 10 |
-| [`zeapay`](https://github.com/cvsz/zeapay) | ERP / Commerce / Business | private | ACTIVE (GitHub metadata) | `main` | 96 |
+| [`zeapay`](https://github.com/cvsz/zeapay) | Finance / Trading / Crypto | private | ACTIVE (GitHub metadata) | `main` | 96 |
 | [`zearn`](https://github.com/cvsz/zearn) | Education / Learning | public | ACTIVE (GitHub metadata) | `main` | 114 |
-| [`zeaz`](https://github.com/cvsz/zeaz) | Platform / Cloud / Infrastructure | public | ACTIVE (GitHub metadata) | `main` | 9313 |
+| [`zeaz`](https://github.com/cvsz/zeaz) | ERP / Commerce / Business | public | ACTIVE (GitHub metadata) | `main` | 9313 |
 | [`zeaz-ai-command-center`](https://github.com/cvsz/zeaz-ai-command-center) | Other / unclassified | public | ACTIVE (GitHub metadata) | `main` | 588 |
 | [`zeaz-meta`](https://github.com/cvsz/zeaz-meta) | Platform / Cloud / Infrastructure | public | ACTIVE (GitHub metadata) | `main` | 307 |
 | [`zeaz-platform`](https://github.com/cvsz/zeaz-platform) | Platform / Cloud / Infrastructure | private | ACTIVE (GitHub metadata) | `main` | 638590 |
@@ -283,20 +283,20 @@ The following is the complete result set returned by the two GitHub search pages
 | [`zlms-prod`](https://github.com/cvsz/zlms-prod) | Education / Learning | private | ACTIVE (GitHub metadata) | `main` | 426691 |
 | [`zloop`](https://github.com/cvsz/zloop) | AI / Agent / Developer tooling | public | ACTIVE (GitHub metadata) | `main` | 158 |
 | [`zlttbots`](https://github.com/cvsz/zlttbots) | Messaging / Social / Automation | private | ACTIVE (GitHub metadata) | `main` | 1802 |
-| [`zluna`](https://github.com/cvsz/zluna) | Finance / Trading / Crypto | public | ACTIVE (GitHub metadata) | `main` | 1504 |
+| [`zluna`](https://github.com/cvsz/zluna) | Media / Creative / Gaming | public | ACTIVE (GitHub metadata) | `main` | 1504 |
 | [`zmoney`](https://github.com/cvsz/zmoney) | Finance / Trading / Crypto | public | ACTIVE (GitHub metadata) | `main` | 602 |
-| [`zmovie`](https://github.com/cvsz/zmovie) | Messaging / Social / Automation | public | ACTIVE (GitHub metadata) | `main` | 1593 |
+| [`zmovie`](https://github.com/cvsz/zmovie) | Media / Creative / Gaming | public | ACTIVE (GitHub metadata) | `main` | 1593 |
 | [`zmusic`](https://github.com/cvsz/zmusic) | Other / unclassified | public | ACTIVE (GitHub metadata) | `feat/enterprise-implementation` | 283 |
-| [`zneondrive`](https://github.com/cvsz/zneondrive) | Messaging / Social / Automation | public | ACTIVE (GitHub metadata) | `main` | 10049 |
+| [`zneondrive`](https://github.com/cvsz/zneondrive) | Media / Creative / Gaming | public | ACTIVE (GitHub metadata) | `main` | 10049 |
 | [`zoffice`](https://github.com/cvsz/zoffice) | Platform / Cloud / Infrastructure | private | ACTIVE (GitHub metadata) | `main` | 4295 |
 | [`zok`](https://github.com/cvsz/zok) | Other / unclassified | public | ACTIVE (GitHub metadata) | `main` | 1211 |
 | [`zomega`](https://github.com/cvsz/zomega) | Platform / Cloud / Infrastructure | public | ACTIVE (GitHub metadata) | `main` | 478 |
 | [`zopb`](https://github.com/cvsz/zopb) | AI / Agent / Developer tooling | public | ACTIVE (GitHub metadata) | `main` | 157044 |
 | [`zos`](https://github.com/cvsz/zos) | Platform / Cloud / Infrastructure | public | ACTIVE (GitHub metadata) | `main` | 1433 |
-| [`zpay`](https://github.com/cvsz/zpay) | ERP / Commerce / Business | public | ACTIVE (GitHub metadata) | `main` | 1161 |
+| [`zpay`](https://github.com/cvsz/zpay) | Finance / Trading / Crypto | public | ACTIVE (GitHub metadata) | `main` | 1161 |
 | [`zpay-android`](https://github.com/cvsz/zpay-android) | Finance / Trading / Crypto | private | ACTIVE (GitHub metadata) | `main` | 942 |
 | [`zpilot`](https://github.com/cvsz/zpilot) | AI / Agent / Developer tooling | public | ACTIVE (GitHub metadata) | `main` | 224 |
-| [`zplay`](https://github.com/cvsz/zplay) | AI / Agent / Developer tooling | public | ACTIVE (GitHub metadata) | `main` | 178 |
+| [`zplay`](https://github.com/cvsz/zplay) | Media / Creative / Gaming | public | ACTIVE (GitHub metadata) | `main` | 178 |
 | [`zpwsh`](https://github.com/cvsz/zpwsh) | Platform / Cloud / Infrastructure | public | ACTIVE (GitHub metadata) | `main` | 33 |
 | [`zremote`](https://github.com/cvsz/zremote) | AI / Agent / Developer tooling | private | ACTIVE (GitHub metadata) | `main` | 48 |
 | [`zrepro`](https://github.com/cvsz/zrepro) | Platform / Cloud / Infrastructure | public | ACTIVE (GitHub metadata) | `main` | 638 |
@@ -304,19 +304,19 @@ The following is the complete result set returned by the two GitHub search pages
 | [`zSafeGuard`](https://github.com/cvsz/zSafeGuard) | Identity / Security / Operations | public | ACTIVE (GitHub metadata) | `main` | 97 |
 | [`zsecure`](https://github.com/cvsz/zsecure) | Identity / Security / Operations | public | ACTIVE (GitHub metadata) | `main` | 120 |
 | [`zsme`](https://github.com/cvsz/zsme) | ERP / Commerce / Business | public | ACTIVE (GitHub metadata) | `main` | 653 |
-| [`zsp-aitool`](https://github.com/cvsz/zsp-aitool) | AI / Agent / Developer tooling | public | ACTIVE (GitHub metadata) | `main` | 2846 |
-| [`zspin`](https://github.com/cvsz/zspin) | Finance / Trading / Crypto | public | ACTIVE (GitHub metadata) | `main` | 210 |
+| [`zsp-aitool`](https://github.com/cvsz/zsp-aitool) | ERP / Commerce / Business | public | ACTIVE (GitHub metadata) | `main` | 2846 |
+| [`zspin`](https://github.com/cvsz/zspin) | Media / Creative / Gaming | public | ACTIVE (GitHub metadata) | `main` | 210 |
 | [`zsticker`](https://github.com/cvsz/zsticker) | Media / Creative / Gaming | private | ACTIVE (GitHub metadata) | `main` | 218 |
-| [`ztemplate`](https://github.com/cvsz/ztemplate) | Identity / Security / Operations | public | ACTIVE (GitHub metadata) | `main` | 283 |
+| [`ztemplate`](https://github.com/cvsz/ztemplate) | Platform / Cloud / Infrastructure | public | ACTIVE (GitHub metadata) | `main` | 283 |
 | [`zTransgentic`](https://github.com/cvsz/zTransgentic) | AI / Agent / Developer tooling | private | ACTIVE (GitHub metadata) | `main` | 112 |
 | [`ztsaff`](https://github.com/cvsz/ztsaff) | Other / unclassified | public | ACTIVE (GitHub metadata) | `main` | 356 |
 | [`zttato-platform`](https://github.com/cvsz/zttato-platform) | ERP / Commerce / Business | public | ACTIVE (GitHub metadata) | `main` | 8534 |
-| [`zttlbots`](https://github.com/cvsz/zttlbots) | ERP / Commerce / Business | private | ACTIVE (GitHub metadata) | `main` | 48 |
-| [`zttshop-php`](https://github.com/cvsz/zttshop-php) | ERP / Commerce / Business | public | ACTIVE (GitHub metadata) | `main` | 95 |
+| [`zttlbots`](https://github.com/cvsz/zttlbots) | Messaging / Social / Automation | private | ACTIVE (GitHub metadata) | `main` | 48 |
+| [`zttshop-php`](https://github.com/cvsz/zttshop-php) | Messaging / Social / Automation | public | ACTIVE (GitHub metadata) | `main` | 95 |
 | [`zusagi-s26ultra`](https://github.com/cvsz/zusagi-s26ultra) | Other / unclassified | public | ACTIVE (GitHub metadata) | `main` | 238 |
 | [`zvath`](https://github.com/cvsz/zvath) | Platform / Cloud / Infrastructure | private | ACTIVE (GitHub metadata) | `main` | 223 |
 | [`zveo`](https://github.com/cvsz/zveo) | Other / unclassified | private | ACTIVE (GitHub metadata) | `main` | 509 |
-| [`zwallet`](https://github.com/cvsz/zwallet) | ERP / Commerce / Business | public | ACTIVE (GitHub metadata) | `main` | 1816 |
+| [`zwallet`](https://github.com/cvsz/zwallet) | Finance / Trading / Crypto | public | ACTIVE (GitHub metadata) | `main` | 1816 |
 | [`zwf`](https://github.com/cvsz/zwf) | Other / unclassified | private | ACTIVE (GitHub metadata) | `main` | 1 |
 | [`zworkforce`](https://github.com/cvsz/zworkforce) | AI / Agent / Developer tooling | public | ACTIVE (GitHub metadata) | `main` | 34397 |
 | [`zworkshop`](https://github.com/cvsz/zworkshop) | Education / Learning | public | ACTIVE (GitHub metadata) | `main` | 170 |
