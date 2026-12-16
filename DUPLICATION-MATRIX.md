@@ -21,7 +21,7 @@
 
 | ID | Candidate repositories | Observed overlap | Preliminary verdict | Priority | Evidence required |
 |---|---|---|---|---|---|
-| D-001 | `zcoder` ↔ `zai-coder` ↔ `aicoder` | Autonomous coding/agent runtime, CLI and developer automation | LIKELY_OVERLAP | P0 | Entrypoints, agent loop, tool execution, policy engine, task DB, MCP contracts, tests |
+| D-001 | `zcoder` ↔ `zai-coder` ↔ `aicoder` | Autonomous coding/agent runtime, CLI and developer automation | LIKELY_OVERLAP (product scope); no whole-repo duplicate proven | P0 | Entrypoints, agent loop, tool execution, policy engine, task DB, MCP contracts, tests |
 | D-002 | `zcoder` ↔ `zcoder-claude` ↔ `nclaude` | Coding CLI, provider-specific workflows, MCP/skills | LIKELY_OVERLAP | P0 | Provider adapter boundaries, command/API parity, session and billing models |
 | D-003 | `zworkforce` ↔ `zdash` ↔ `zjavis` | AI control plane, agent runtime, dashboard, approvals/observability | LIKELY_OVERLAP | P0 | Task lifecycle, durable workers, approval authority, tenancy, audit schema |
 | D-004 | `zworkforce` ↔ `zTransgentic` | Agent interoperability, MCP, memory/context/handoffs | SHARED_COMPONENT_CANDIDATE | P0 | Memory model, provenance/trust, MCP tool schemas, transport and auth |
@@ -41,16 +41,17 @@
 | D-018 | `zidp` ↔ `zsecure` | Authentication/session/RBAC/security controls | SHARED_COMPONENT_CANDIDATE | P1 | Ensure zidp is identity authority; zsecure starter should consume OIDC rather than create competing identity |
 | D-019 | `zworkforce` ↔ `zdash` | Operations dashboard, agent/task orchestration and monitoring | LIKELY_OVERLAP | P1 | Dashboard-only vs execution authority; avoid two schedulers/worker registries |
 | D-020 | `zlms` ↔ `zlms-prod` ↔ `zAcademy` ↔ `zeclass` ↔ `zearn` | Learning, courses, assessments and certification | LIKELY_OVERLAP | P1 | Legacy vs new platform, user/course/assessment schema, migration, retention and tenancy |
-| D-021 | `zwallet` ↔ `zpay` ↔ `zeapay` ↔ `zmoney` | Wallet, payment, financial operations | SHARED_COMPONENT_CANDIDATE | P0 | Ledger authority, payment intent, settlement, reconciliation, idempotency, custody boundary |
+| D-021 | `zwallet` ↔ `zeapay` ↔ `zmoney` | Wallet, digital-asset infrastructure and financial operations | SHARED_COMPONENT_CANDIDATE | P0 | Ledger authority, payment intent, settlement, reconciliation, idempotency, custody boundary |
 | D-022 | `zcoin` ↔ `zypto` ↔ `zeazchain` | Digital assets / crypto / chain | UNKNOWN | P1 | Determine product/chain vs SDK vs token/ledger boundaries and legal scope |
 | D-023 | `binance-bot` ↔ `zkbtrader` ↔ `zasi` | Trading strategies, execution, analytics or AI trading | LIKELY_OVERLAP | P1 | Broker abstraction, risk manager, order lifecycle, backtesting, store schemas |
-| D-024 | `zpay` ↔ `zpay-android` | Payment product and Android client | COMPLEMENTARY | P2 | Confirm Android is client only and API contract is canonical server-side |
+| D-024 | `zpay` ↔ `zpay-android` | Similar Android naming; `zpay` README describes an Android AI Studio/Gemini app, not a payment server | UNKNOWN | P2 | Inspect source/package metadata and intended product owner before assigning a payment role |
 | D-025 | `zmovie` ↔ `zneondrive` ↔ `ComfyUI` | AI media generation/rendering and creative workflows | SHARED_COMPONENT_CANDIDATE | P2 | Rendering adapters, model/runtime ownership, job queue, GPU scheduling, asset storage |
 | D-026 | `zplay` ↔ `zspin` ↔ `zluna` | Game/simulation mechanics; zluna documents synthetic credits and explicitly excludes real money | UNKNOWN | P2 | Separate game products vs reusable simulation engine; preserve synthetic-credit safety invariant |
 | D-027 | `ztemplate` ↔ generated repositories | Governance, CI, agent instructions, security baseline | SHARED_COMPONENT_CANDIDATE | P1 | Template provenance, baseline drift, generated vs locally-owned policy files |
 | D-028 | `zsecure` ↔ `zSafeGuard` ↔ `zeye` | Security naming overlap but distinct security starter, safeguard and CCTV stack | UNKNOWN | P2 | Actual source scope; do not infer same product from names |
 | D-029 | `zcloud` ↔ `zhelm` ↔ `z-prov` | Cloud operations, Helm deployment and provisioning | COMPLEMENTARY | P2 | Confirm boundaries; shared IaC schemas/runbooks only |
 | D-030 | `zLinebot` ↔ `cfc-bot-manager` ↔ `chatrdc` ↔ `zchat` | Messaging/desktop/chat tooling | UNKNOWN | P2 | Distinguish Camfrog automation, LINE integration, chat UI and control plane |
+| D-031 | `zcoder` ↔ `zworkforce/apps/zaicoder` | Same remote MCP connector function and payload construction is implemented in both files | CONFIRMED_DUPLICATE (function-level; not byte-identical) | P0 | Establish canonical shared package/API; compare tests and release coupling; preserve imports via compatibility wrapper |
 
 ## Explicit non-duplicate boundaries to preserve
 
@@ -90,3 +91,38 @@ For each P0/P1 pair, record:
 ## Decision log
 
 No merge, rename, archive, deletion, production change, deployment, credential change or source-code edit to any of the 192 inventoried source repositories was performed. This matrix is a proposal for owner review, not authorization to consolidate.
+
+
+## Source-level findings and evidence (2026-12-16)
+
+### D-031 — confirmed function-level duplication
+
+- [`zcoder/src/zcoder/agent/tools/mcp.py`](https://github.com/cvsz/zcoder/blob/7bb4fb1b2345a040ba067d7a3b0aca2fa95b1ec1/src/zcoder/agent/tools/mcp.py) — blob SHA `a7805bc05afbc277383a04f1b0fae0f8170d15ce`.
+- [`zworkforce/apps/zaicoder/backend/src/zaicoder/mcp_connector.py`](https://github.com/cvsz/zworkforce/blob/11c9430ccab4b9d7da95a0c763706ce0c0d6c03c/apps/zaicoder/backend/src/zaicoder/mcp_connector.py) — blob SHA `647dea03ce9fb08bb664052c19c15a7d48397f8f`.
+
+Both expose `MCP_CONNECTOR_BETA`, `MCPConfigurationError`, and `build_remote_mcp()`. Their control flow and output contract match: require non-loopback HTTPS; validate server name; require explicit tool allowlist; resolve optional token from environment; set default tool config disabled; defer tool loading; return server/toolset/beta tuple. Formatting, type annotations and docstrings differ, so this is a near-identical implementation copy, not a byte-identical file hash match.
+
+**Recommendation:** make one connector implementation the canonical maintained source or extract a versioned shared package. Keep compatibility wrappers and tests in both consumers until dependency/release compatibility is proven. Do not delete either implementation in this audit.
+
+### Policy engines — capability overlap, distinct contracts
+
+- `zworkforce/zworkforce/policy.py`: tenant policy documents, action glob matching, deny precedence and grant-aware workspace/process tools.
+- `zjavis/src/jarvis/core/policy.py`: permission-set evaluation with structured ALLOW/DENY/REQUIRE_APPROVAL/REQUIRE_REAUTHENTICATION/OUT_OF_SCOPE decisions.
+- `zcoder/src/zcoder/enterprise/policy.py`: scoped in-memory rules and PolicyResult model.
+
+These are not confirmed code duplicates. Any future convergence should define a common policy vocabulary/contract while retaining product-specific enforcement adapters.
+
+### ERP / commerce / finance corrections
+
+- `cme` and `cmeerp` overlap in ERP/POS/commerce capabilities but declare different stacks and product compositions; no source duplication has been proven.
+- `zsme` is a Thailand-focused double-entry accounting product. Ledger semantics and tax models need separate comparison.
+- `zpay` README describes an Android Studio app using Gemini API, not a payment backend. Exclude it from payment-service duplication until code proves otherwise.
+- `zeapay` describes digital-asset infrastructure; `zwallet` describes a multi-chain wallet/swap/payment application. Their financial boundaries may share ledger/payment contracts but are not interchangeable.
+
+### Migration evidence
+
+`z-platform/README.md` explicitly says it is incrementally extracted from `zeaz-platform`, and that `zeaz-platform` remains unchanged as the migration source of record. This is a documented migration relationship, not proof that every component has been migrated or that the two trees are duplicate.
+
+### Audit evidence limitations
+
+This targeted pass reads selected source files and uses GitHub code-search excerpts on default branches. It does not perform a complete repository checkout, byte-hash comparison across all tracked files, AST/token similarity, full dependency-lockfile graph, API contract diff, schema/migration diff or test execution across all repositories. The confirmed verdict is therefore scoped to the single MCP connector implementation pair above.
