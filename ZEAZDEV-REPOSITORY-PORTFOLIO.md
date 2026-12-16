@@ -115,7 +115,7 @@ README evidence:
 
 ### G. Finance / trading / digital assets — P1
 
-Candidates: `binance-bot`, `zwallet`, `zpay`, `zeapay`, `zmoney`, `zcoin`, `zypto`, `zeazchain`, `zkbtrader`, `class.truewallet.php`, `zpay-android`, `zasi`, `zspin`, `zluna`.
+Candidates: `binance-bot`, `zwallet`, `zeapay`, `zmoney`, `zcoin`, `zypto`, `zeazchain`, `zkbtrader`, `class.truewallet.php`, `zasi`, `zspin`, `zluna`. `zpay` and `zpay-android` remain unclassified until their product and source boundaries are verified.
 
 **Assessment:** product domains may be independent, but shared money movement must not be implemented independently without shared ledger/idempotency/reconciliation/risk controls. `binance-bot` is a trading execution application; it is not the payment/wallet authority. Require explicit boundary between simulated credits (`zluna`), real-money payments, custody/wallet, and exchange trading.
 
@@ -293,8 +293,8 @@ The following is the complete result set returned by the two GitHub search pages
 | [`zomega`](https://github.com/cvsz/zomega) | Platform / Cloud / Infrastructure | public | ACTIVE (GitHub metadata) | `main` | 478 |
 | [`zopb`](https://github.com/cvsz/zopb) | AI / Agent / Developer tooling | public | ACTIVE (GitHub metadata) | `main` | 157044 |
 | [`zos`](https://github.com/cvsz/zos) | Platform / Cloud / Infrastructure | public | ACTIVE (GitHub metadata) | `main` | 1433 |
-| [`zpay`](https://github.com/cvsz/zpay) | Finance / Trading / Crypto | public | ACTIVE (GitHub metadata) | `main` | 1161 |
-| [`zpay-android`](https://github.com/cvsz/zpay-android) | Finance / Trading / Crypto | private | ACTIVE (GitHub metadata) | `main` | 942 |
+| [`zpay`](https://github.com/cvsz/zpay) | Other / unclassified | public | ACTIVE (GitHub metadata) | `main` | 1161 |
+| [`zpay-android`](https://github.com/cvsz/zpay-android) | Other / unclassified | private | ACTIVE (GitHub metadata) | `main` | 942 |
 | [`zpilot`](https://github.com/cvsz/zpilot) | AI / Agent / Developer tooling | public | ACTIVE (GitHub metadata) | `main` | 224 |
 | [`zplay`](https://github.com/cvsz/zplay) | Media / Creative / Gaming | public | ACTIVE (GitHub metadata) | `main` | 178 |
 | [`zpwsh`](https://github.com/cvsz/zpwsh) | Platform / Cloud / Infrastructure | public | ACTIVE (GitHub metadata) | `main` | 33 |
